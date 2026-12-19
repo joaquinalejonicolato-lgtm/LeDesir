@@ -56,7 +56,7 @@ function formatReadableDate(dateObj) {
 }
 
 function getSlotsForSelectedDate() {
-    if (!selectedDate) return CONFIG.defaultTimeSlots;
+    if (!selectedDate) return [];
     const day = selectedDate.getDay();
     return CONFIG.timeSlotsByWeekday[day] || CONFIG.defaultTimeSlots;
 }
@@ -86,7 +86,6 @@ function renderCalendar() {
     calDaysGrid.innerHTML = "";
 
     const firstDayOfMonth = new Date(viewYear, viewMonth, 1);
-    // Convertir domingo (0) a índice 6 para que la semana arranque en lunes
     const startOffset = (firstDayOfMonth.getDay() + 6) % 7;
     const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
 
@@ -106,10 +105,8 @@ function renderCalendar() {
 
         const isPast = d < today;
         const isClosed = CONFIG.closedWeekdays.includes(d.getDay());
-        const isToday = d.getTime() === today.getTime();
         const isSelected = selectedDate && d.getTime() === selectedDate.getTime();
 
-        if (isToday) btn.classList.add("is-today");
         if (isSelected) btn.classList.add("is-selected");
         if (isPast || isClosed) btn.disabled = true;
 
@@ -132,6 +129,15 @@ function renderCalendar() {
 /* Render de horarios según el día seleccionado */
 function renderTimeSlots() {
     timePillsWrap.innerHTML = "";
+
+    if (!selectedDate) {
+        const placeholder = document.createElement("p");
+        placeholder.className = "time-placeholder";
+        placeholder.textContent = "Primero elegí una fecha en el calendario para ver los horarios disponibles.";
+        timePillsWrap.appendChild(placeholder);
+        return;
+    }
+
     const slots = getSlotsForSelectedDate();
 
     if (!selectedTime || !slots.includes(selectedTime)) {

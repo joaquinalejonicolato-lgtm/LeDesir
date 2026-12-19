@@ -59,14 +59,14 @@ body {
 }
 
 .hero-logo {
-    width: 170px;
-    height: 170px;
+    width: 190px;
+    height: 190px;
     object-fit: contain;
     display: block;
     border-radius: 50%;
-    mix-blend-mode: lighten;
+    mix-blend-mode: screen;
+    filter: contrast(1.15);
 }
-
 
 .page {
     width: 100%;
@@ -296,10 +296,6 @@ body {
     background: var(--soft);
 }
 
-.cal-day-btn.is-today:not(.is-selected) {
-    border-color: var(--gold);
-}
-
 .cal-day-btn.is-selected {
     background: var(--charcoal);
     color: var(--gold);
@@ -318,6 +314,19 @@ body {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 0.5rem;
+}
+
+.time-placeholder {
+    grid-column: 1 / -1;
+    margin: 0;
+    padding: 0.9rem 1rem;
+    border-radius: 10px;
+    border: 1px dashed var(--border);
+    background: #fcfaf7;
+    color: var(--muted);
+    font-size: 0.86rem;
+    text-align: center;
+    line-height: 1.45;
 }
 
 .time-pill {
