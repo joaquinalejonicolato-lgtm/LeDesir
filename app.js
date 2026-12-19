@@ -197,7 +197,15 @@ guestsIncBtn?.addEventListener("click", () => {
     }
 });
 
+document.getElementById("guest-name")?.addEventListener("input", () => {
+    clearError();
+});
+
 document.getElementById("send-reservation-btn")?.addEventListener("click", () => {
+    const nameInput = document.getElementById("guest-name");
+    const name = nameInput?.value.trim() || "";
+    const note = document.getElementById("guest-note")?.value.trim() || "";
+
     if (!selectedDate) {
         showError("Por favor, elegí una fecha en el calendario.");
         return;
@@ -206,20 +214,22 @@ document.getElementById("send-reservation-btn")?.addEventListener("click", () =>
         showError("Por favor, elegí un horario.");
         return;
     }
+    if (!name) {
+        showError("Por favor, ingresá tu nombre para la reserva.");
+        nameInput?.focus();
+        return;
+    }
     clearError();
-
-    const name = document.getElementById("guest-name")?.value.trim() || "";
-    const note = document.getElementById("guest-note")?.value.trim() || "";
 
     const lines = [
         `Hola! Quisiera consultar disponibilidad en *${CONFIG.restaurantName}*:`,
         "",
+        `Nombre: ${name}`,
         `Fecha: ${formatReadableDate(selectedDate)}`,
         `Hora: ${selectedTime} hs`,
         `Personas: ${guestsCount}`
     ];
 
-    if (name) lines.push(`Nombre: ${name}`);
     if (note) lines.push(`Aclaración: ${note}`);
     lines.push("", "¿Tienen lugar?");
 
